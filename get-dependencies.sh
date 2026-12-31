@@ -46,8 +46,7 @@ git clone https://github.com/Mrmayman/quantumlauncher ./quantumlauncher && (
 	cp -v ./assets/freedesktop/quantum-launcher.desktop /usr/share/applications
 	icon_dir=/usr/share/icons/hicolor/256x256/apps
 	mkdir -p "$icon_dir"
-	cp -v ./assets/icon/256x256/ql_logo.png \
-		"$icon_dir"/io.github.Mrmayman.QuantumLauncher.png
+	cp -v ./assets/icon/256x256/ql_logo.png "$icon_dir"/io.github.Mrmayman.QuantumLauncher.png
 )
 
 # if you also have to make nightly releases check for DEVEL_RELEASE = 1
