@@ -11,6 +11,7 @@ export ICON=/usr/share/icons/hicolor/256x256/apps/io.github.Mrmayman.QuantumLaun
 export DESKTOP=/usr/share/applications/quantum-launcher.desktop
 export DEPLOY_OPENGL=1
 export DEPLOY_VULKAN=1
+export DEPLOY_PULSE=1
 export APPNAME=QuantumLauncher
 
 # This Minecraft launcher downloads a dynamic Java runtime to the user's HOME,
@@ -19,7 +20,7 @@ export APPNAME=QuantumLauncher
 export ANYLINUX_INTERCEPT_EXECVE_PATHS='${XDG_DATA_HOME:-$HOME/.local/share}'
 
 # Deploy dependencies
-quick-sharun /usr/bin/quantum-launcher
+quick-sharun /usr/bin/quantum-launcher /usr/lib/libSDL3.so*
 
 # Turn AppDir into AppImage
 quick-sharun --make-appimage

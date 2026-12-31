@@ -16,6 +16,7 @@ pacman -Syu --noconfirm \
 	libxrandr         \
 	pkgconf           \
 	rust              \
+	sdl3              \
 	wayland           \
 	wayland-protocols
 
