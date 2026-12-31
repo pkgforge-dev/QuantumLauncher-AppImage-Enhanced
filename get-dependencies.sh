@@ -30,11 +30,11 @@ get-debloated-pkgs --add-common --prefer-nano
 
 echo "Building QuantumLauncher..."
 echo "---------------------------------------------------------------"
-REPO=https://github.com/Mrmayman/quantumlauncher
-TAG=$(git ls-remote --tags --refs --sort=-v:refname "$REPO" |
-	awk -F/ '{print $NF}' | grep -E '^v?[0-9]+(\.[0-9]+)*$' | head -n 1)
-git clone --branch "$TAG" --single-branch --depth 1 "$REPO" ./quantumlauncher && (
+git clone https://github.com/Mrmayman/quantumlauncher ./quantumlauncher && (
 	cd ./quantumlauncher
+
+	TAG=$(git tag --sort=-v:refname | grep -E '^v?[0-9]+(\.[0-9]+)*$' | head -n 1)
+	git checkout "$TAG"
 
 	echo "${TAG#v}" > ~/version
 
