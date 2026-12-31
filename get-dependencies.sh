@@ -34,7 +34,7 @@ echo "---------------------------------------------------------------"
 git clone https://github.com/Mrmayman/quantumlauncher ./quantumlauncher && (
 	cd ./quantumlauncher
 
-	TAG=$(git tag --sort=-v:refname | grep -E '^v?[0-9]+(\.[0-9]+)*$' | head -n 1)
+	TAG=$(git tag --sort=-v:refname | grep -vi 'rc\|alpha\|beta\|nightly' | head -1)
 	git checkout "$TAG"
 
 	echo "${TAG#v}" > ~/version
